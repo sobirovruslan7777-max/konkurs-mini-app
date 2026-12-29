@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Konkurs Bot</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <style>
+    *{box-sizing:border-box} body{margin:0;font-family:Arial,sans-serif;background:#08152b;color:#fff}
+    .wrap{max-width:520px;margin:auto;padding:22px}
+    .hero{padding:25px 20px;border:1px solid #2456a0;border-radius:24px;background:linear-gradient(145deg,#123d79,#07152e);text-align:center}
+    .cup{font-size:58px}.hero h1{margin:8px 0;font-size:27px}.hero p{color:#c8d9f5;margin:8px 0 0}
+    .stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}
+    .card{background:#122442;border:1px solid #29466f;border-radius:18px;padding:17px}
+    .card small{color:#a9bfdf}.card strong{display:block;font-size:23px;margin-top:8px}
+    .section{font-size:19px;margin:24px 0 12px}
+    .action{display:block;width:100%;padding:17px;margin:10px 0;border:0;border-radius:15px;background:#1677e8;color:#fff;font-size:16px;font-weight:bold;text-align:center}
+    .secondary{background:#1a2e4c;border:1px solid #355477}
+    .note{font-size:12px;color:#9eb1ce;line-height:1.5;margin-top:18px}
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <div class="cup">🏆</div>
+    <h1>KONKURS BOT</h1>
+    <p>Omad sizga yor bo‘lsin!</p>
+  </div>
+  <div class="stats">
+    <div class="card"><small>👥 Qatnashchilar</small><strong id="count">—</strong></div>
+    <div class="card"><small>🎁 Faol konkurslar</small><strong>1</strong></div>
+  </div>
+  <h2 class="section">Konkurs menyusi</h2>
+  <button class="action" id="join">🎉 Konkursda qatnashish</button>
+  <button class="action secondary" id="channel">📢 Kanalga o‘tish</button>
+  <button class="action secondary" id="profile">👤 Mening profilim</button>
+  <p class="note">Qatnashish uchun avval @savdokanalakount kanaliga obuna bo‘ling. Bu boshlang‘ich Mini App ko‘rinishi; haqiqiy qatnashish va statistika bot serveriga ulanishi kerak.</p>
+</div>
+<script>
+  const tg = window.Telegram?.WebApp;
+  if (tg) { tg.ready(); tg.expand(); }
+  document.getElementById('channel').onclick = () => {
+    if (tg) tg.openTelegramLink('https://t.me/savdokanalakount');
+    else window.open('https://t.me/savdokanalakount','_blank');
+  };
+  document.getElementById('join').onclick = () => {
+    if (tg) tg.showAlert('Kanalga obuna bo‘ling, keyin botdagi “Obunani tekshirish” tugmasini bosing.');
+    else alert('Kanalga obuna bo‘ling, keyin botda obunani tekshiring.');
+  };
+  document.getElementById('profile').onclick = () => {
+    const user = tg?.initDataUnsafe?.user;
+    const name = user ? (user.first_name || 'Foydalanuvchi') : 'Telegram foydalanuvchisi';
+    if (tg) tg.showAlert('Profil: ' + name);
+    else alert('Profil Telegram ichida ochilganda ko‘rinadi.');
+  };
+</script>
+</body>
+</html>
